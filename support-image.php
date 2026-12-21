@@ -1,0 +1,3 @@
+<?php
+declare(strict_types=1);
+require __DIR__.'/config.php'; require_login(); $pdo=db(); $id=(int)($_GET['id']??0); $stmt=$pdo->prepare('SELECT image_path FROM support_tickets WHERE id=?');$stmt->execute([$id]);$row=$stmt->fetch();if(!$row||!$row['image_path']){http_response_code(404);exit('Gambar tidak ditemukan.');}$path=UPLOAD_DIR.DIRECTORY_SEPARATOR.basename((string)$row['image_path']);if(!is_file($path)){http_response_code(404);exit('File tidak ditemukan.');}$mime=mime_content_type($path);if(!in_array($mime,['image/jpeg','image/png','image/webp'],true)){http_response_code(415);exit('Format tidak didukung.');}header('Content-Type: '.$mime);readfile($path);
