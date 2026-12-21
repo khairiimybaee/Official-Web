@@ -1,10 +1,28 @@
-# Sensitive files - jangan upload ke GitHub!
-*api*.php
-*key*.php
-*secret*.php
-*.env
+# Rahasia / konfigurasi lokal
 config.php
-credentials.php
-.htaccess
-error_log
+.env
+.env.*
+!.env.example
+
+# Upload dan data runtime
+uploads/*
+!uploads/.htaccess
+storage/
+logs/
 *.log
+
+# Backup dan file sementara
+*.zip
+*.bak
+*.tmp
+*.old
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Cache
+cache/
+tmp/
